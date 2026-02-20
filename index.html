@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>CineSearch</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <!-- HEADER -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">▶</span>
+        <span class="logo-text">CINE<em>SEARCH</em></span>
+      </div>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="text" placeholder="Search movies, series…" autocomplete="off" spellcheck="false"/>
+        <select id="typeFilter">
+          <option value="">All</option>
+          <option value="movie">Movies</option>
+          <option value="series">Series</option>
+          <option value="episode">Episodes</option>
+        </select>
+        <button id="searchBtn">Search</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- Idle -->
+    <div class="state" id="idleState">
+      <div class="idle-reel">🎬</div>
+      <p>Search for any movie or TV series</p>
+      <div class="suggestions">
+        <span class="sug" data-q="Inception">Inception</span>
+        <span class="sug" data-q="Breaking Bad">Breaking Bad</span>
+        <span class="sug" data-q="The Dark Knight">The Dark Knight</span>
+        <span class="sug" data-q="Interstellar">Interstellar</span>
+      </div>
+    </div>
+
+    <!-- Loading -->
+    <div class="state hidden" id="loadingState">
+      <div class="film-strip">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <p>Searching…</p>
+    </div>
+
+    <!-- Error -->
+    <div class="state hidden" id="errorState">
+      <div class="err-code">404</div>
+      <p id="errorMsg">No results found.</p>
+    </div>
+
+    <!-- Results -->
+    <div class="hidden" id="resultsSection">
+      <div class="results-bar">
+        <span id="resultsInfo"></span>
+        <span id="pageInfo"></span>
+      </div>
+      <div class="grid" id="moviesGrid"></div>
+      <div class="pagination" id="pagination"></div>
+    </div>
+
+  </main>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop hidden" id="modal">
+    <div class="modal-box" id="modalBox">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-loading hidden" id="modalLoading">
+        <div class="film-strip sm"><span></span><span></span><span></span></div>
+      </div>
+      <div class="modal-content" id="modalContent"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
